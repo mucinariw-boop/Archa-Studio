@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archa Studio | Jasa Desain Interior Japandi Modern</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f7f6f4', // Off-white hangat
+                            100: '#e8e5e1', // Beige terang
+                            800: '#2c2a27', // Charcoal gelap untuk teks
+                            900: '#1a1917', // Hampir hitam
+                        },
+                        accent: {
+                            DEFAULT: '#8b7355', // Coklat earthy/kayu
+                            hover: '#6b573f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Styling */
+        body {
+            background-color: #f7f6f4;
+            color: #2c2a27;
+        }
+
+        /* Teks Elegan */
+        .text-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Lightbox Styling */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 25, 23, 0.95);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        #lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #lightbox-img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: scale(0.95);
+            transition: transform 0.3s ease-out;
+        }
+
+        #lightbox.active #lightbox-img {
+            transform: scale(1);
+        }
+
+        /* FAQ Accordion Transition */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px; /* Nilai arbitrer yang cukup besar */
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Image Hover Effect */
+        .portfolio-img-container {
+            overflow: hidden;
+        }
+        
+        .portfolio-img-container img {
+            transition: transform 0.6s ease;
+        }
+        
+        .portfolio-img-container:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <nav class="fixed w-full z-50 bg-brand-50/90 backdrop-blur-md border-b border-brand-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-semibold text-elegant tracking-wide text-brand-900">
+                Archa<span class="text-accent">Studio</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wider">
+                <a href="#portfolio" class="hover:text-accent transition-colors">Portofolio</a>
+                <a href="#proses" class="hover:text-accent transition-colors">Proses</a>
+                <a href="#faq" class="hover:text-accent transition-colors">FAQ</a>
+            </div>
+
+            <!-- CTA Button Navbar -->
+            <div class="hidden md:block">
+                <a href="https://wa.me/6281234567890?text=Halo%20Archa%20Studio,%20saya%20tertarik%20untuk%20konsultasi%20desain%20interior." target="_blank" class="px-6 py-2.5 bg-brand-900 text-white text-sm font-medium hover:bg-accent transition-all duration-300 rounded-full inline-flex items-center gap-2">
+                    <i class="fab fa-whatsapp"></i> Konsultasi
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-brand-900 text-2xl" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div class="md:hidden absolute top-full left-0 w-full bg-brand-50 border-b border-brand-100 hidden flex-col py-4 px-6 space-y-4" id="mobile-menu">
+            <a href="#portfolio" class="block text-lg hover:text-accent mobile-link">Portofolio</a>
+            <a href="#proses" class="block text-lg hover:text-accent mobile-link">Proses</a>
+            <a href="#faq" class="block text-lg hover:text-accent mobile-link">FAQ</a>
+            <a href="https://wa.me/6281234567890" target="_blank" class="inline-flex w-fit px-6 py-3 bg-brand-900 text-white text-sm font-medium rounded-full items-center gap-2 mt-2">
+                <i class="fab fa-whatsapp"></i> Hubungi Kami
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=2000" alt="Japandi Interior Design" class="w-full h-full object-cover" />
+            <!-- Gradient Overlay for readability -->
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-900/90 via-brand-900/70 to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
+            <div class="max-w-2xl text-white">
+                <span class="uppercase tracking-[0.2em] text-xs font-semibold text-brand-100 mb-4 block">Arsitektur & Interior Japandi</span>
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-elegant leading-tight mb-6">
+                    Wujudkan Ruang Harmonis<br>
+                    <span class="text-brand-100 font-normal italic">untuk Keluarga Anda</span>
+                </h1>
+                <p class="text-lg md:text-xl text-brand-50/80 mb-10 font-light leading-relaxed max-w-lg">
+                    Kami memadukan estetika minimalis Jepang dan fungsionalitas Skandinavia untuk menciptakan hunian yang tenang, elegan, dan mencerminkan gaya hidup Anda.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Archa%20Studio,%20saya%20ingin%20jadwalkan%20konsultasi%20gratis." target="_blank" class="px-8 py-4 bg-accent text-white text-base font-medium hover:bg-white hover:text-brand-900 transition-all duration-300 rounded-full inline-flex justify-center items-center gap-3">
+                        <i class="fab fa-whatsapp text-xl"></i> Konsultasi 30 Menit Gratis
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 border border-white/30 text-white text-base font-medium hover:bg-white/10 transition-all duration-300 rounded-full inline-flex justify-center items-center text-center">
+                        Lihat Karya Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="portfolio" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase tracking-[0.15em] text-xs font-semibold text-accent mb-3 block">Karya Terpilih</span>
+                <h2 class="text-4xl md:text-5xl text-elegant text-brand-900 mb-4">Simfoni Ruang & Cahaya</h2>
+                <p class="text-brand-800/70 max-w-2xl mx-auto font-light">Setiap proyek adalah kanvas kosong tempat kami melukis cerita Anda melalui material alami, pencahayaan, dan detail yang tak lekang oleh waktu.</p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="group cursor-pointer portfolio-item" onclick="openLightbox('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="relative aspect-[4/5] rounded-xl portfolio-img-container">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" onerror="this.src='https://placehold.co/800x1000/e8e5e1/2c2a27?text=Japandi+Living'" alt="Ruang Tamu Japandi" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-brand-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                <h3 class="text-xl text-elegant mb-1">Serene Living</h3>
+                                <p class="text-sm font-light opacity-80">Jakarta Selatan</p>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100">
+                                <i class="fas fa-expand text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group cursor-pointer portfolio-item" onclick="openLightbox('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="relative aspect-[4/5] rounded-xl portfolio-img-container">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=800" onerror="this.src='https://placehold.co/800x1000/e8e5e1/2c2a27?text=Dining+Area'" alt="Dapur Minimalis" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-brand-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                <h3 class="text-xl text-elegant mb-1">Oak & Stone Kitchen</h3>
+                                <p class="text-sm font-light opacity-80">BSD City</p>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100">
+                                <i class="fas fa-expand text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group cursor-pointer portfolio-item" onclick="openLightbox('https://images.unsplash.com/photo-1617103996702-96ff29b1c467?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="relative aspect-[4/5] rounded-xl portfolio-img-container">
+                        <img src="https://images.unsplash.com/photo-1617103996702-96ff29b1c467?auto=format&fit=crop&q=80&w=800" onerror="this.src='https://placehold.co/800x1000/e8e5e1/2c2a27?text=Master+Bedroom'" alt="Kamar Tidur Utama" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-brand-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                <h3 class="text-xl text-elegant mb-1">Zen Master Bedroom</h3>
+                                <p class="text-sm font-light opacity-80">Bandung</p>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100">
+                                <i class="fas fa-expand text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Project 4 -->
+                 <div class="group cursor-pointer portfolio-item" onclick="openLightbox('https://images.unsplash.com/photo-1615876234886-fd9a39faa97f?auto=format&fit=crop&q=80&w=1200')">
+                    <div class="relative aspect-[4/5] rounded-xl portfolio-img-container">
+                        <img src="https://images.unsplash.com/photo-1615876234886-fd9a39faa97f?auto=format&fit=crop&q=80&w=800" onerror="this.src='https://placehold.co/800x1000/e8e5e1/2c2a27?text=Workspace'" alt="Ruang Kerja" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-brand-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                <h3 class="text-xl text-elegant mb-1">Focus Studio</h3>
+                                <p class="text-sm font-light opacity-80">Kemang</p>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100">
+                                <i class="fas fa-expand text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="group cursor-pointer portfolio-item md:col-span-2 lg:col-span-2" onclick="openLightbox('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1600')">
+                    <div class="relative h-full min-h-[400px] rounded-xl portfolio-img-container">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1200" onerror="this.src='https://placehold.co/1200x800/e8e5e1/2c2a27?text=Modern+Interior'" alt="Ruang Keluarga Luas" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-brand-900/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+                            <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                <h3 class="text-xl text-elegant mb-1">The Grand Atrium</h3>
+                                <p class="text-sm font-light opacity-80">Pondok Indah</p>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 delay-100">
+                                <i class="fas fa-expand text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Element -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white text-3xl hover:text-accent transition-colors z-50">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Enlarged Project">
+    </div>
+
+    <section id="proses" class="py-24 bg-brand-50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Teks -->
+                <div>
+                    <span class="uppercase tracking-[0.15em] text-xs font-semibold text-accent mb-3 block">Alur Kerja Kami</span>
+                    <h2 class="text-4xl md:text-5xl text-elegant text-brand-900 mb-6">Mewujudkan Visi Anda Tanpa Repot</h2>
+                    <p class="text-brand-800/80 font-light mb-12 leading-relaxed">
+                        Kami merancang proses end-to-end yang transparan dan sistematis. Mulai dari coretan ide pertama hingga penataan bantal terakhir, kami menangani kerumitannya agar Anda bisa menikmati hasilnya.
+                    </p>
+
+                    <div class="space-y-8 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-brand-100 before:to-transparent hidden md:block"></div>
+                    
+                    <div class="space-y-10 relative">
+                        <!-- Garis vertikal penghubung (Mobile & Desktop align left here) -->
+                        <div class="absolute top-0 bottom-0 left-[23px] w-0.5 bg-brand-100"></div>
+
+                        <!-- Step 1 -->
+                        <div class="relative flex items-start group">
+                            <div class="w-12 h-12 rounded-full bg-white border border-brand-100 flex items-center justify-center shrink-0 z-10 shadow-sm group-hover:border-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 text-brand-900 font-elegant text-xl">
+                                1
+                            </div>
+                            <div class="ml-6 pt-2">
+                                <h3 class="text-xl text-elegant text-brand-900 mb-2">Konsultasi & Brainstorming</h3>
+                                <p class="text-sm text-brand-800/70 font-light">Diskusi mendalam via WhatsApp atau tatap muka untuk memahami selera, kebutuhan ruang, dan alokasi budget Anda.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative flex items-start group">
+                            <div class="w-12 h-12 rounded-full bg-white border border-brand-100 flex items-center justify-center shrink-0 z-10 shadow-sm group-hover:border-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 text-brand-900 font-elegant text-xl">
+                                2
+                            </div>
+                            <div class="ml-6 pt-2">
+                                <h3 class="text-xl text-elegant text-brand-900 mb-2">Survei Lokasi & Moodboard</h3>
+                                <p class="text-sm text-brand-800/70 font-light">Tim kami mengukur ruangan secara presisi dan mempresentasikan konsep visual (moodboard) awal.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative flex items-start group">
+                            <div class="w-12 h-12 rounded-full bg-white border border-brand-100 flex items-center justify-center shrink-0 z-10 shadow-sm group-hover:border-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 text-brand-900 font-elegant text-xl">
+                                3
+                            </div>
+                            <div class="ml-6 pt-2">
+                                <h3 class="text-xl text-elegant text-brand-900 mb-2">Desain 3D & RAB Detail</h3>
+                                <p class="text-sm text-brand-800/70 font-light">Pembuatan visualisasi 3D realistis dan Rencana Anggaran Biaya (RAB) yang transparan, tanpa biaya tersembunyi.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative flex items-start group">
+                            <div class="w-12 h-12 rounded-full bg-white border border-brand-100 flex items-center justify-center shrink-0 z-10 shadow-sm group-hover:border-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 text-brand-900 font-elegant text-xl">
+                                4
+                            </div>
+                            <div class="ml-6 pt-2">
+                                <h3 class="text-xl text-elegant text-brand-900 mb-2">Pengerjaan & Serah Terima</h3>
+                                <p class="text-sm text-brand-800/70 font-light">Produksi furniture, fit-out interior, hingga final styling. Kami menyerahkan kunci beserta garansi pemeliharaan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gambar Ilustrasi -->
+                <div class="relative lg:h-[700px] rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=1000" onerror="this.src='https://placehold.co/1000x1200/e8e5e1/2c2a27?text=Design+Process'" alt="Proses Desain" class="w-full h-full object-cover" />
+                    <!-- Badge -->
+                    <div class="absolute bottom-8 left-8 right-8 bg-white/90 backdrop-blur-md p-6 rounded-xl border border-white/20">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brand-900 rounded-full flex items-center justify-center text-white shrink-0">
+                                <i class="fas fa-shield-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brand-900">Garansi Kualitas</h4>
+                                <p class="text-xs text-brand-800/70 mt-1">Sertifikat garansi 1 tahun untuk setiap elemen interior yang kami bangun.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase tracking-[0.15em] text-xs font-semibold text-accent mb-3 block">Pertanyaan Umum</span>
+                <h2 class="text-4xl text-elegant text-brand-900 mb-4">Informasi Transparan</h2>
+                <p class="text-brand-800/70 font-light">Kami mengutamakan kejelasan dalam setiap tahap kerjasama.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item border border-brand-100 rounded-xl overflow-hidden bg-brand-50/50">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-medium text-brand-900 text-lg">Apakah Archa Studio melayani pengerjaan di luar Jabodetabek?</span>
+                        <i class="fas fa-chevron-down faq-icon text-brand-800/50 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-sm font-light text-brand-800/80 leading-relaxed border-t border-brand-100/50 pt-4">
+                            Fokus utama kami saat ini adalah area Jabodetabek dan Bandung. Namun, untuk proyek dengan skala tertentu (seperti villa atau properti komersial), kami terbuka untuk diskusi pengerjaan di luar area tersebut. Silakan hubungi kami untuk rincian lebih lanjut.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item border border-brand-100 rounded-xl overflow-hidden bg-brand-50/50">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-medium text-brand-900 text-lg">Bagaimana sistem pembayaran terminnya?</span>
+                        <i class="fas fa-chevron-down faq-icon text-brand-800/50 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-sm font-light text-brand-800/80 leading-relaxed border-t border-brand-100/50 pt-4">
+                            Untuk menjaga kenyamanan bersama, pembayaran dibagi menjadi 4 termin: <br>
+                            1. Booking Fee & Desain Awal (10%)<br>
+                            2. Tanda Tangan Kontrak Kerja & Mulai Produksi (40%)<br>
+                            3. Instalasi di Lokasi (40%)<br>
+                            4. Serah Terima & Retensi (10%)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item border border-brand-100 rounded-xl overflow-hidden bg-brand-50/50">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-medium text-brand-900 text-lg">Apakah material yang digunakan ramah lingkungan?</span>
+                        <i class="fas fa-chevron-down faq-icon text-brand-800/50 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-sm font-light text-brand-800/80 leading-relaxed border-t border-brand-100/50 pt-4">
+                            Sesuai dengan filosofi Japandi, kami memprioritaskan material alami yang berkelanjutan. Kami menggunakan kayu bersertifikat, cat rendah VOC (Volatile Organic Compounds), dan memaksimalkan pencahayaan alami dalam desain kami untuk efisiensi energi.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="faq-item border border-brand-100 rounded-xl overflow-hidden bg-brand-50/50">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-medium text-brand-900 text-lg">Bagaimana dengan garansi bangunan/interior?</span>
+                        <i class="fas fa-chevron-down faq-icon text-brand-800/50 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="pb-5 text-sm font-light text-brand-800/80 leading-relaxed border-t border-brand-100/50 pt-4">
+                            Kami memberikan garansi struktural dan pemeliharaan selama 1 tahun setelah serah terima kunci. Ini mencakup perbaikan cacat produksi pada custom furniture, masalah instalasi listrik/air yang kami kerjakan, dan detail finishing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center">
+                <p class="text-sm text-brand-800/60 mb-4">Punya pertanyaan lain yang lebih spesifik?</p>
+                <a href="https://wa.me/6281234567890?text=Halo%20Archa%20Studio,%20saya%20ada%20pertanyaan%20mengenai%20layanan%20interior." target="_blank" class="text-accent hover:text-brand-900 font-medium inline-flex items-center gap-2 transition-colors">
+                    Tanya Langsung via WhatsApp <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative overflow-hidden bg-brand-900">
+        <!-- Abstract BG Elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-800/50 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl text-elegant text-white mb-6 leading-tight">
+                Mari Diskusikan Ruang Impian Anda.
+            </h2>
+            <p class="text-brand-100/80 font-light text-lg mb-12 max-w-2xl mx-auto">
+                Jadwalkan sesi ngobrol santai bersama arsitek utama kami. Ceritakan visi Anda, dan kami akan merumuskan langkah pertamanya.
+            </p>
+            <a href="https://wa.me/6281234567890?text=Halo%20Archa%20Studio,%20saya%20ingin%20konsultasi%20mengenai%20proyek%20interior%20saya." target="_blank" class="px-10 py-5 bg-white text-brand-900 text-lg font-medium hover:bg-accent hover:text-white hover:shadow-[0_0_40px_rgba(139,115,85,0.4)] transition-all duration-300 rounded-full inline-flex justify-center items-center gap-3 shadow-xl transform hover:-translate-y-1">
+                <i class="fab fa-whatsapp text-2xl text-green-500 group-hover:text-white transition-colors"></i> 
+                Hubungi Arsitek Kami via WhatsApp
+                <span class="block text-xs font-normal opacity-70 mt-1 absolute -bottom-6 w-full text-center left-0 text-white group-hover:text-brand-100">(Konsultasi 30 Menit Gratis)</span>
+            </a>
+            <!-- Padding bawah ekstra untuk span absolut -->
+            <div class="h-8"></div> 
+        </div>
+    </section>
+
+    <footer class="bg-[#151412] text-brand-100/60 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-2xl font-semibold text-elegant text-white">
+                Archa<span class="text-accent">Studio</span>
+            </div>
+            <div class="text-sm font-light text-center md:text-left">
+                &copy; 2026 Archa Studio Interior Design. All rights reserved.
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fab fa-houzz text-xl"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fab fa-pinterest text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md', 'bg-brand-50/95');
+                navbar.classList.remove('bg-brand-50/90');
+            } else {
+                navbar.classList.remove('shadow-md', 'bg-brand-50/95');
+                navbar.classList.add('bg-brand-50/90');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const icon = mobileBtn.querySelector('i');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if(mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Lightbox Functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(imageSrc) {
+            lightboxImg.src = imageSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            setTimeout(() => {
+                lightboxImg.src = ''; // Clear image after transition
+            }, 300);
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && lightbox.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+
+        // FAQ Accordion
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            
+            // Tutup item lain (Opsional, hapus jika ingin bisa buka banyak sekaligus)
+            const allItems = document.querySelectorAll('.faq-item');
+            allItems.forEach(i => {
+                if(i !== item && i.classList.contains('active')) {
+                    i.classList.remove('active');
+                }
+            });
+
+            // Toggle item yang diklik
+            item.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
